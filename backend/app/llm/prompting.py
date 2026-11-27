@@ -65,6 +65,7 @@ def prompt_version(name: str) -> str:
     """'<name>@<sha12 of the template and the shared preamble>': changes when either does."""
     shared = [PROMPT_DIR / "_preamble.jinja", PROMPT_DIR / "_canary.jinja"]
     source = (PROMPT_DIR / f"{name}.jinja").read_bytes() + b"".join(f.read_bytes() for f in shared)
+    source = source.replace(b"\r\n", b"\n")  # a Windows checkout must hash like CI does
     return f"{name}@{hashlib.sha256(source).hexdigest()[:12]}"
 
 

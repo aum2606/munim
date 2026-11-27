@@ -1,12 +1,12 @@
 {
   "name": "oracle",
   "prompts": {
-    "column_mapper": "column_mapper@4f57633355bf",
-    "knowledge": "knowledge@3ec6a4576006",
-    "quote_mapping": "quote_mapping@427ce2ac389d",
-    "quote_requirements": "quote_requirements@7d7a599d970a",
-    "responder": "responder@518883f4eb32",
-    "router": "router@8969c6c2d66c"
+    "column_mapper": "column_mapper@a1d5cecdebe9",
+    "knowledge": "knowledge@8232adcd2e33",
+    "quote_mapping": "quote_mapping@7f33d94b518c",
+    "quote_requirements": "quote_requirements@f2ecaeb480d5",
+    "responder": "responder@01c962b71106",
+    "router": "router@99626584d31e"
   },
   "summary": {
     "items": 279,
