@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import AliasChoices, Field, model_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _PLACEHOLDER = "change-me"
@@ -92,6 +92,12 @@ class Settings(BaseSettings):
 
     # A sent quote with no customer reply for this long gets a follow-up draft for the owner.
     followup_after_days: int = 2
+
+    @field_validator("trusted_proxy_header")
+    @classmethod
+    def _no_proxy_header(cls, value: str) -> str:
+        # "none" is how to switch it off in production, where compose treats empty as "use default".
+        return "" if value.strip().lower() == "none" else value.strip()
 
     @model_validator(mode="after")
     def _reject_weak_secret_in_prod(self) -> "Settings":
