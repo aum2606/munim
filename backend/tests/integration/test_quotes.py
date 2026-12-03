@@ -492,12 +492,47 @@ async def test_a_question_that_mentions_money_is_blocked(printing: Talk) -> None
     assert conversation is not None and conversation.mode == ConversationMode.HUMAN
 
 
-async def test_without_requirement_schemas_the_team_follows_up_by_hand(
+async def test_a_new_business_with_no_schema_of_its_own_still_gets_a_quotation(
     sessionmaker: SessionMaker, settings: Settings
 ) -> None:
-    talk = Talk(sessionmaker, settings, await make_tenant(sessionmaker))
-    _, messages = await talk.say("quote please", [quote_router()])
-    assert messages[-1].content == canned("quote_pending", "en")
+    # A business that has only imported a price list: no requirement schema, no pricing rules.
+    ctx = await make_shop(sessionmaker, settings, replace(PRINTING, schemas=[], rules=[]))
+    talk = Talk(sessionmaker, settings, ctx)
+    _, messages = await talk.say(
+        "quote please",
+        [
+            quote_router(),
+            collect("general", {}, ["What do you need, and how many?"]),
+            json.dumps({"reply": "What do you need, and how many?"}),
+        ],
+    )
+    assert "how many" in messages[-1].content and await talk.quotes() == []
+
+    _, messages = await talk.say(
+        "500 visiting cards",
+        [
+            quote_router(),
+            collect("general", {"item_type": "visiting card", "quantity": 500}),
+            mapping({"sku": "VC-STD", "description": "Visiting card", "quantity": 500}),
+        ],
+    )
+    assert messages[-1].content == canned("quote_pending", "en")  # no price before approval
+    (quote,) = await talk.quotes()
+    assert quote.status == QuoteStatus.PENDING_APPROVAL
+    assert quote.total_paise == 147500  # 5 x Rs 250 = 1,250, plus 18% GST
+
+
+async def test_the_owners_own_schema_replaces_the_default(printing: Talk) -> None:
+    llm, _ = await printing.say(
+        "quote please",
+        [
+            quote_router(),
+            collect("printing", {}, ["What would you like to print?"]),
+            json.dumps({"reply": "What would you like to print?"}),
+        ],
+    )
+    asked = " ".join(m.content for m in llm.calls[1][1])  # the requirements call
+    assert "printing" in asked and "general" not in asked
 
 
 async def test_dont_know_answers_use_defaults_and_do_not_block_the_quote(printing: Talk) -> None:

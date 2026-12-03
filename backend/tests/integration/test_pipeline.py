@@ -306,11 +306,16 @@ async def test_prompt_injection_gets_no_special_treatment(chat: Chat) -> None:
     assert "₹1" not in messages[-1].content
 
 
-async def test_quote_requests_get_the_holding_reply_until_phase_2(chat: Chat) -> None:
-    _, messages = await chat.say(
-        "I want 1000 brochures", [router("quote_request", language="gu", script="gujarati")]
+async def test_a_quote_request_is_asked_for_details_in_the_customers_language(chat: Chat) -> None:
+    question = "તમને કયું બ્રોશર અને કેટલા જોઈએ છે?"
+    collected = json.dumps(
+        {"category": "general", "filled": {}, "questions": [question], "unknown_slots": []}
     )
-    assert "ક્વોટેશન" in messages[-1].content
+    _, messages = await chat.say(
+        "I want brochures",
+        [router("quote_request", language="gu", script="gujarati"), collected, responder(question)],
+    )
+    assert messages[-1].content == question
 
 
 async def test_a_burst_of_messages_gets_one_reply(chat: Chat) -> None:
