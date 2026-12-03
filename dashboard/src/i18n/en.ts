@@ -31,7 +31,7 @@ export const en = {
   'register.signIn': 'Sign in',
   'home.welcome': 'Welcome, {name}',
   'home.workspace': '{business} · {role}',
-  'home.next': 'Your catalogue, inbox and quotes will appear here as they are built.',
+  'home.next': 'Add your price list under Knowledge, then try a question in the Playground.',
   'nav.home': 'Home',
   'nav.knowledge': 'Knowledge',
   'nav.playground': 'Playground',
