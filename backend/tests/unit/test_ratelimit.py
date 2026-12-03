@@ -4,11 +4,11 @@ import uuid
 
 import httpx
 import pytest
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request
 
 from app.core.config import Settings
 from app.core.errors import DomainError
-from app.core.ratelimit import SlidingWindowLimiter, rate_limit
+from app.core.ratelimit import SlidingWindowLimiter, client_ip, rate_limit
 from app.core.security import create_access_token
 
 
@@ -133,3 +133,16 @@ async def test_it_can_be_switched_off() -> None:
     off = SETTINGS.model_copy(update={"rate_limit_enabled": False})
     async with client_for(off) as client:
         assert {(await client.get("/by-ip")).status_code for _ in range(10)} == {200}
+
+
+def test_none_switches_the_proxy_header_off_so_a_visitor_cannot_choose_their_address() -> None:
+    off = Settings(_env_file=None, trusted_proxy_header="none")
+    assert off.trusted_proxy_header == ""
+    forged = Request(
+        {
+            "type": "http",
+            "headers": [(b"cf-connecting-ip", b"1.2.3.4"), (b"none", b"5.6.7.8")],
+            "client": ("10.0.0.9", 1234),
+        }
+    )
+    assert client_ip(forged, off) == "10.0.0.9"
