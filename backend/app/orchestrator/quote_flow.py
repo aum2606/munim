@@ -55,6 +55,26 @@ _NEW_FLOW: dict[str, Any] = {
 }
 
 
+def _default_schema() -> RequirementSchema:
+    """What to ask until the owner saves a schema of their own, so a new business gets quotations
+    from day one. Never stored; the first saved schema replaces it."""
+    return RequirementSchema(
+        category="general",
+        json_schema={
+            "properties": {
+                "item_type": {"type": "string", "description": "the product or service wanted"},
+                "quantity": {"type": "integer", "description": "how many"},
+            },
+            "required": ["item_type", "quantity"],
+        },
+        defaults={},
+        question_hints={
+            "item_type": "What would you like a quotation for?",
+            "quantity": "How many do you need?",
+        },
+    )
+
+
 def flow_is_active(conversation: Conversation) -> bool:
     return conversation.active_flow.get("status") == "collecting"
 
@@ -86,9 +106,7 @@ async def quote_reply(
     turns: list[Turn],
     trigger: Message,
 ) -> str:
-    schemas = await RequirementSchemaRepository(session, ctx).browse()
-    if not schemas:  # the owner has not said what to ask: the team follows up by hand
-        return canned("quote_pending", router.language)
+    schemas = await RequirementSchemaRepository(session, ctx).browse() or [_default_schema()]
     by_category = {s.category: s for s in schemas}
 
     flow: dict[str, Any] = dict(conversation.active_flow)
