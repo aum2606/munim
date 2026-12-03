@@ -15,7 +15,7 @@ Only nginx listens on the host, on `127.0.0.1:8080`. Postgres and the API are ne
 
 ```bash
 git clone <this repo> munim && cd munim
-cp .env.example .env
+cp .env.example .env      # only if you have no .env yet: this overwrites it, API keys included
 ```
 
 Edit `.env`. These are required in production (the stack refuses to start without them):
@@ -44,6 +44,12 @@ docker compose -f docker-compose.prod.yml ps        # everything should become h
 Open `http://127.0.0.1:8080`, register your own account (this is your business), then set
 `ALLOW_REGISTRATION=false` in `.env` and run `docker compose -f docker-compose.prod.yml up -d` again.
 
+**Automatic quotations need one more step.** Until a business has a *requirement schema* (what to ask a
+customer before quoting), a request for a quotation is only noted for the team to follow up. There is no
+screen for schemas yet: add them with `PUT /api/v1/requirement-schemas/{category}` as the owner (see
+`backend/seeds/data.py` for examples).
+
+The first catalogue import downloads the search model, which can take several minutes.
 The first voice note downloads the speech model (a few hundred MB) into a volume; it is kept after that.
 
 ## 3. Put it on the internet with a Cloudflare Tunnel
@@ -89,6 +95,9 @@ docker compose -f docker-compose.prod.yml exec postgres psql -U munim -d munim_c
 docker compose -f docker-compose.prod.yml exec postgres dropdb -U munim munim_check
 ```
 
+On Windows, run the script with Git Bash from PowerShell:
+`& "C:\Program Files\Git\bin\bash.exe" deploy/restore.sh backups/<file>.dump munim_check`.
+
 To restore for real: stop the api and worker, run `deploy/restore.sh <dump>` (no second argument), start
 them again. For uploaded files: `tar -xzf backups/uploads-<stamp>.tgz -C <path of the app_files volume>`.
 
@@ -98,6 +107,10 @@ them again. For uploaded files: `tar -xzf backups/uploads-<stamp>.tgz -C <path o
 git pull
 docker compose -f docker-compose.prod.yml up -d --build   # migrations run on start
 ```
+
+The stack is named `munim-prod`, so its volumes are separate from the development stack's. If you started
+production before it had that name, your data is in the `munim_*` volumes: add `COMPOSE_PROJECT_NAME=munim`
+to `.env` to keep using them.
 
 Take a backup first: `docker compose -f docker-compose.prod.yml exec backup bash /backup.sh once`.
 

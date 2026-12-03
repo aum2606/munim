@@ -374,3 +374,13 @@ Format: **date — decision.** Reason.
 - **2026-11-20 - A forgotten password without SMTP is solved by an operator command** (`app.services.set_password`),
   not by a database edit. It reads the password from the terminal, never from arguments.
 
+## Production trial run
+
+- **2026-12-03 - The production compose file has its own project name, `munim-prod`.** It shared the folder's default
+  name with the development file, so both used the volume `munim_pgdata`; Postgres keeps the password a volume was
+  created with, so production on a machine that had run development could not sign in to its database (or would
+  reuse development data). A server already running under the old name sets `COMPOSE_PROJECT_NAME=munim`.
+- **2026-12-03 - NEEDS REVIEW: a new business gets no automatic quotations.** Without a requirement schema the quote
+  flow only notes the request, and schemas can only be added through the API. Either seed a default schema at
+  registration, fall back to a generic one, or build the screen.
+

@@ -1,4 +1,8 @@
 # Production stack for one small server. See docs/SELF_HOST.md.
+
+# Its own project name: without it this file and the dev one share the volumes (database included), and
+# Postgres keeps the password it was first created with, so the production API could not sign in.
+name: munim-prod
 #
 #   cp .env.example .env     # then fill in the secrets listed in the guide
 #   docker compose -f docker-compose.prod.yml up -d --build
