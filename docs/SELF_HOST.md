@@ -44,10 +44,10 @@ docker compose -f docker-compose.prod.yml ps        # everything should become h
 Open `http://127.0.0.1:8080`, register your own account (this is your business), then set
 `ALLOW_REGISTRATION=false` in `.env` and run `docker compose -f docker-compose.prod.yml up -d` again.
 
-**Automatic quotations need one more step.** Until a business has a *requirement schema* (what to ask a
-customer before quoting), a request for a quotation is only noted for the team to follow up. There is no
-screen for schemas yet: add them with `PUT /api/v1/requirement-schemas/{category}` as the owner (see
-`backend/seeds/data.py` for examples).
+**Quotations work from the start.** Until you save a *requirement schema* of your own, the assistant asks a
+customer what they want and how many, then drafts a quotation for you to approve. To ask more (size, finish,
+event date), save schemas with `PUT /api/v1/requirement-schemas/{category}` as the owner: there is no screen
+for this yet, and `backend/seeds/data.py` has examples.
 
 The first catalogue import downloads the search model, which can take several minutes.
 The first voice note downloads the speech model (a few hundred MB) into a volume; it is kept after that.

@@ -380,7 +380,9 @@ Format: **date — decision.** Reason.
   name with the development file, so both used the volume `munim_pgdata`; Postgres keeps the password a volume was
   created with, so production on a machine that had run development could not sign in to its database (or would
   reuse development data). A server already running under the old name sets `COMPOSE_PROJECT_NAME=munim`.
-- **2026-12-03 - NEEDS REVIEW: a new business gets no automatic quotations.** Without a requirement schema the quote
-  flow only notes the request, and schemas can only be added through the API. Either seed a default schema at
-  registration, fall back to a generic one, or build the screen.
+- **2026-12-03 - A business with no requirement schema uses a built-in one (item and quantity).** Before, a new
+  business got no quotations at all: the request was only noted, and schemas can only be added through the API.
+  The default is not stored, so existing businesses get it too and the owner's first saved schema replaces it.
+  Nothing reaches the customer without approval; a line the catalogue cannot price waits for the owner. The
+  pipeline test that expected the holding reply now expects the questions.
 
