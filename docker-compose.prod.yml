@@ -19,7 +19,7 @@ x-backend-env: &backend-env
   DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-munim}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-munim}
   ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false} # true only while you create your own account
   RATE_LIMIT_ENABLED: "true"
-  TRUSTED_PROXY_HEADER: ${TRUSTED_PROXY_HEADER:-CF-Connecting-IP} # set by Cloudflare; see the guide
+  TRUSTED_PROXY_HEADER: ${TRUSTED_PROXY_HEADER:-CF-Connecting-IP} # set by Cloudflare; "none" if it is not in front
   CUSTOMER_MESSAGES_PER_10_MIN: ${CUSTOMER_MESSAGES_PER_10_MIN:-30}
   LLM_SMALL_CHAIN: ${LLM_SMALL_CHAIN:-}
   LLM_LARGE_CHAIN: ${LLM_LARGE_CHAIN:-}

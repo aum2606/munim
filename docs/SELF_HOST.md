@@ -62,6 +62,11 @@ The first voice note downloads the speech model (a few hundred MB) into a volume
 `TRUSTED_PROXY_HEADER` defaults to `CF-Connecting-IP` in this file so rate limits see the real visitor
 and not the tunnel. Only keep it if all traffic comes through the tunnel (it does here: no port is open).
 
+**Anything other than Cloudflare in front** (Tailscale Funnel, your own reverse proxy, or nothing): set
+`TRUSTED_PROXY_HEADER=none` in `.env`. Otherwise a visitor can send that header themselves and slip past the
+sign-in and sign-up limits. With `none`, all visitors share one limit per address-based rule, so a flood of
+bad sign-ins can block others for a minute.
+
 ## 4. Connect WhatsApp
 
 In the Meta developer dashboard (app with the WhatsApp product):

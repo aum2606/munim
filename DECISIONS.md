@@ -386,3 +386,8 @@ Format: **date — decision.** Reason.
   Nothing reaches the customer without approval; a line the catalogue cannot price waits for the owner. The
   pipeline test that expected the holding reply now expects the questions.
 
+- **2026-12-03 - TRUSTED_PROXY_HEADER=none turns the trusted header off.** Production defaults to
+  CF-Connecting-IP when the value is empty (.env.example ships it empty), so behind anything else a visitor could
+  forge it and dodge the per-address limits. Changing what empty means would have silently switched it off for
+  Cloudflare users, hence an explicit word. Without the header every visitor shares the proxy's address.
+
