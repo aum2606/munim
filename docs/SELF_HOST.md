@@ -1,6 +1,8 @@
 # Self-hosting Munim
 
-One small server (a 2 GB VPS or an old PC is enough), Docker, and a free Cloudflare account. The stack:
+One small server, Docker, and a free Cloudflare account. **Memory:** 2 GB (with swap) is enough without
+WhatsApp voice notes; use 4 GB with them. Measured on a demo shop, the containers peak around 1 GB, and
+around 1.7 GB once the speech model is loaded, before the operating system's own share. The stack:
 Postgres (data, search and job queue), the API, a worker (AI, voice, delivery), the dashboard behind
 nginx, a nightly backup, and optionally a Cloudflare Tunnel so you open no ports.
 

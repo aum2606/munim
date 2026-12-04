@@ -391,3 +391,14 @@ Format: **date — decision.** Reason.
   forge it and dodge the per-address limits. Changing what empty means would have silently switched it off for
   Cloudflare users, hence an explicit word. Without the header every visitor shares the proxy's address.
 
+## Voice notes and memory
+
+- **2026-12-04 - PyAV is pinned below 19.** faster-whisper 1.2.1 (the newest release) passes an argument PyAV 19
+  removed, so every voice note failed to decode (SYSTRAN/faster-whisper#1589). Tests fake the transcriber, so
+  nothing noticed; `test_audio_decoding.py` now decodes real audio without loading a model. Drop the pin when a
+  fixed faster-whisper is released.
+- **2026-12-04 - Memory measured on the production stack** (demo catalogue, six chats, one quote, one backup;
+  Docker Desktop, x86): worker about 0.7 GB with the search model, 1.4 GB with the speech model too; API 0.13 GB,
+  Postgres 0.09 GB, web and backup under 0.02 GB. A bigger catalogue or concurrent load was not measured, and
+  neither was the memory an image build needs.
+
