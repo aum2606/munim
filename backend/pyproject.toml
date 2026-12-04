@@ -28,6 +28,9 @@ dependencies = [
   "reportlab>=5.1.0",
   "cryptography>=50.0.2",
   "faster-whisper>=1.2.1",
+  # faster-whisper 1.2.1 cannot decode with PyAV 19 (SYSTRAN/faster-whisper#1589): every voice
+  # note failed. Drop this pin when a fixed faster-whisper is out.
+  "av>=11,<19",
 ]
 
 [dependency-groups]
