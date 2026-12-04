@@ -133,6 +133,18 @@ Without SMTP, you set it from the server. It asks for the password on the termin
 docker compose -f docker-compose.prod.yml exec api python -m app.services.set_password owner@example.com
 ```
 
+## Demo data for a presentation
+
+```bash
+docker compose -f docker-compose.prod.yml exec api python -m seeds.load
+docker compose -f docker-compose.prod.yml exec api python -m seeds.demo_traffic demo-printing@example.com
+```
+
+The first command creates two invented businesses and prints their passwords once: save them. The second sends
+messages from invented customers through the real assistant, so the inbox, leads, quotations and metrics fill up.
+It only accepts demo accounts (`@example.com`) and takes a few minutes. Say that the customers are simulated
+when you show it.
+
 ## What is and is not protected
 
 - Rate limits, signed and idempotent webhooks, encrypted WhatsApp tokens, owner-only data export and

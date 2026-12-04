@@ -402,3 +402,10 @@ Format: **date — decision.** Reason.
   Postgres 0.09 GB, web and backup under 0.02 GB. A bigger catalogue or concurrent load was not measured, and
   neither was the memory an image build needs.
 
+## Demo traffic
+
+- **2026-12-04 - Demo data comes from the real pipeline, never from hand-written rows.** `seeds.demo_traffic`
+  sends invented customers' messages through the Playground channel and lets the owner actions run through
+  `QuoteService`, so every reply, total and metric is what the product produced. It refuses any account outside
+  `@example.com`, so invented customers cannot end up in a real business. Nothing is backdated.
+
